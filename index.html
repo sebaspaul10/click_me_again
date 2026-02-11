@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Woman</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffe6ec, #ffd1dc);
+        color: #4a4a4a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .card {
+        max-width: 480px;
+        width: 100%;
+        background: white;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        text-align: center;
+        animation: fadeIn 0.8s ease;
+    }
+
+    h1, h2 {
+        color: #d6336c;
+        margin-bottom: 15px;
+    }
+
+    p {
+        line-height: 1.7;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+    }
+
+    button {
+        background: #d6336c;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #b02a59;
+    }
+
+    .heart {
+        font-size: 60px;
+        color: #d6336c;
+        margin-bottom: 20px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.15); }
+        50% { transform: scale(1); }
+        75% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+    <div class="heart">❤️</div>
+    <h1>Hi Beautiful</h1>
+    <p>How’s your day going so far?</p>
+    <button onclick="nextPage(2)">Good</button>
+    <button onclick="nextPage(2)">Bad</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+    <h2>Do you miss me?</h2>
+    <button onclick="nextPage(3)">Yes</button>
+    <button onclick="nextPage(3)">Of course I do</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+    <h2>How was work today?</h2>
+    <button onclick="nextPage(4)">Good</button>
+    <button onclick="nextPage(4)">Bad</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+    <h2>Are you ready for Valentine's?</h2>
+    <button onclick="nextPage(5)">Yes</button>
+    <button onclick="nextPage(5)">No</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card hidden" id="page5">
+    <h2>I’m sorry we won’t celebrate on the 14th…</h2>
+    <p>But do you know what’s going to happen?</p>
+    <button onclick="nextPage(6)">Yes</button>
+    <button onclick="nextPage(6)">No</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="card hidden" id="page6">
+    <h1>Here’s what’s happening</h1>
+    <p>
+        We’re celebrating it on the last day of the month —  
+        just like we always do, just like our little tradition.  
+        And I can’t wait to take you out again.
+    </p>
+    <button onclick="nextPage(7)">Continue</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="card hidden" id="page7">
+    <div class="heart">❤️</div>
+    <h1>I Love You So Much</h1>
+    <p>
+        More than you know.  
+        More than I can ever explain.  
+        Thank you for being you.
+    </p>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+    document.querySelectorAll('.card').forEach(div => div.classList.add('hidden'));
+    document.getElementById('page' + pageNumber).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
